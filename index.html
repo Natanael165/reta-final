@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gráficos de Barras e Pizza - Explicação Detalhada</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #4a90e2, #63b3ed);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #4a90e2;
+            margin: 30px 0 20px;
+            border-bottom: 3px solid #4a90e2;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #4a90e2;
+            margin: 25px 0 15px;
+        }
+        
+        h4 {
+            color: #4a90e2;
+            margin: 20px 0 10px;
+        }
+        
+        section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        }
+        
+        .graph-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .graph-container {
+            flex: 1;
+            min-width: 500px;
+            padding: 20px;
+            background-color: #f9fbff;
+            border-radius: 10px;
+            border: 1px solid #e1e8f0;
+        }
+        
+        .graph-explanation {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .graph-title {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #4a90e2;
+            font-size: 1.3rem;
+        }
+        
+        .graph-real {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            background-color: white;
+            border-left: 2px solid #333;
+            border-bottom: 2px solid #333;
+            margin: 20px auto;
+        }
+        
+        .axis-label {
+            position: absolute;
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .x-axis-label {
+            bottom: -30px;
+            width: 100%;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .y-axis-label {
+            left: -40px;
+            top: 50%;
+            transform: translateY(-50%) rotate(-90deg);
+            font-weight: bold;
+        }
+        
+        .bar {
+            position: absolute;
+            bottom: 0;
+            border-radius: 5px 5px 0 0;
+            transition: all 0.3s ease;
+        }
+        
+        .bar-label {
+            position: absolute;
+            bottom: -25px;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .bar-value {
+            position: absolute;
+            top: -20px;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .y-scale {
+            position: absolute;
+            left: -25px;
+            width: 20px;
+            text-align: right;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .pie-chart {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            margin: 20px auto;
+            position: relative;
+            background: conic-gradient(
+                #4a90e2 0% 40%,
+                #63b3ed 40% 65%,
+                #ff6b6b 65% 80%,
+                #51cf66 80% 100%
+            );
+        }
+        
+        .pie-legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            border-radius: 3px;
+        }
+        
+        .part-indicator {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .highlight {
+            background-color: #fffacd;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .exercises-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .exercise {
+            background-color: #e6f2ff;
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 5px solid #4a90e2;
+        }
+        
+        .exercise-graph {
+            width: 100%;
+            height: 200px;
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin: 15px 0;
+            position: relative;
+        }
+        
+        .interactive-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        button {
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #3a7bc8;
+        }
+        
+        input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            background-color: white;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .comparison-table th {
+            background-color: #4a90e2;
+            color: white;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .exercise-counter {
+            display: inline-block;
+            background-color: #4a90e2;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .graph-section {
+                flex-direction: column;
+            }
+            
+            .graph-container {
+                min-width: 100%;
+            }
+            
+            .exercises-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Gráficos de Barras e Pizza</h1>
+        <p>Entenda como funcionam esses dois tipos de gráficos com explicações detalhadas e 20 exercícios interativos</p>
+    </header>
+    
+    <section id="introducao">
+        <h2>O que são Gráficos?</h2>
+        <p>Gráficos são desenhos que nos ajudam a entender informações numéricas de forma visual. Eles transformam números em imagens, tornando mais fácil comparar coisas e ver padrões.</p>
+        <p>Vamos explorar dois tipos muito comuns de gráficos: <span class="highlight">gráficos de barras</span> e <span class="highlight">gráficos de pizza</span>.</p>
+    </section>
+    
+    <section id="grafico-barra">
+        <h2>Gráfico de Barras</h2>
+        
+        <div class="graph-section">
+            <div class="graph-container">
+                <div class="graph-title">Brinquedos Favoritos da Turma</div>
+                <div class="graph-real" id="bar-graph-real">
+                    <!-- Eixo Y com escala -->
+                    <div class="y-scale" style="top: 0;">10</div>
+                    <div class="y-scale" style="top: 30px;">9</div>
+                    <div class="y-scale" style="top: 60px;">8</div>
+                    <div class="y-scale" style="top: 90px;">7</div>
+                    <div class="y-scale" style="top: 120px;">6</div>
+                    <div class="y-scale" style="top: 150px;">5</div>
+                    <div class="y-scale" style="top: 180px;">4</div>
+                    <div class="y-scale" style="top: 210px;">3</div>
+                    <div class="y-scale" style="top: 240px;">2</div>
+                    <div class="y-scale" style="top: 270px;">1</div>
+                    
+                    <!-- Barras -->
+                    <div class="bar" style="left: 50px; width: 60px; height: 200px; background-color: #4a90e2;">
+                        <div class="bar-value">5</div>
+                    </div>
+                    <div class="bar-label" style="left: 50px; width: 60px;">Carros</div>
+                    
+                    <div class="bar" style="left: 150px; width: 60px; height: 120px; background-color: #63b3ed;">
+                        <div class="bar-value">3</div>
+                    </div>
+                    <div class="bar-label" style="left: 150px; width: 60px;">Bonecas</div>
+                    
+                    <div class="bar" style="left: 250px; width: 60px; height: 280px; background-color: #4299e1;">
+                        <div class="bar-value">7</div>
+                    </div>
+                    <div class="bar-label" style="left: 250px; width: 60px;">Blocos</div>
+                    
+                    <div class="bar" style="left: 350px; width: 60px; height: 160px; background-color: #3182ce;">
+                        <div class="bar-value">4</div>
+                    </div>
+                    <div class="bar-label" style="left: 350px; width: 60px;">Quebra-Cabeças</div>
+                    
+                    <!-- Rótulos dos eixos -->
+                    <div class="axis-label y-axis-label">Número de Crianças</div>
+                    <div class="axis-label x-axis-label">Tipos de Brinquedos</div>
+                </div>
+            </div>
+            
+            <div class="graph-explanation">
+                <h3>Partes do Gráfico de Barras</h3>
+                
+                <p><span class="part-indicator" style="background-color: #4a90e2;"></span> <strong>Eixo X (Horizontal):</strong> Mostra as categorias que estão sendo comparadas. Neste caso, os tipos de brinquedos.</p>
+                
+                <p><span class="part-indicator" style="background-color: #4a90e2;"></span> <strong>Eixo Y (Vertical):</strong> Mostra os valores ou quantidades. Neste caso, o número de crianças que escolheram cada brinquedo.</p>
+                
+                <p><span class="part-indicator" style="background-color: #4a90e2;"></span> <strong>Barras:</strong> Retângulos coloridos cuja altura representa o valor de cada categoria. Quanto mais alta a barra, maior o valor.</p>
+                
+                <p><span class="part-indicator" style="background-color: #4a90e2;"></span> <strong>Escala do Eixo Y:</strong> Os números à esquerda ajudam a ler os valores exatos representados pelas barras.</p>
+                
+                <p><span class="part-indicator" style="background-color: #4a90e2;"></span> <strong>Valores nas Barras:</strong> Números no topo de cada barra que mostram o valor exato.</p>
+                
+                <p><span class="part-indicator" style="background-color: #4a90e2;"></span> <strong>Rótulos do Eixo X:</strong> Nomes abaixo de cada barra que identificam o que cada barra representa.</p>
+                
+                <h3>O que este gráfico nos mostra?</h3>
+                <p>Podemos ver facilmente que <span class="highlight">blocos é o brinquedo mais popular</span> (7 crianças), seguido por carros (5 crianças), quebra-cabeças (4 crianças) e bonecas (3 crianças).</p>
+                
+                <p>O gráfico de barras é excelente para <span class="highlight">comparar valores entre diferentes categorias</span>.</p>
+            </div>
+        </div>
+        
+        <h3>10 Exercícios de Gráfico de Barras</h3>
+        <div class="exercises-container">
+            <!-- Exercício 1 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">1</span>Meus Brinquedos</h4>
+                <p>Conte quantos brinquedos de cada tipo você tem:</p>
+                <div class="exercise-graph" id="bar-exercise-1"></div>
+                <div class="interactive-controls">
+                    <button onclick="addBarData(1, 'carros')">+ Carro</button>
+                    <button onclick="addBarData(1, 'bonecas')">+ Boneca</button>
+                    <button onclick="addBarData(1, 'blocos')">+ Blocos</button>
+                    <button onclick="resetBarData(1)">Zerar</button>
+                </div>
+            </div>
+            
+            <!-- Exercício 2 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">2</span>Frutas na Fruteira</h4>
+                <p>Quantas frutas de cada tipo temos?</p>
+                <div class="exercise-graph" id="bar-exercise-2"></div>
+                <div class="interactive-controls">
+                    <button onclick="addBarData(2, 'maçãs')">+ Maçã</button>
+                    <button onclick="addBarData(2, 'bananas')">+ Banana</button>
+                    <button onclick="addBarData(2, 'laranjas')">+ Laranja</button>
+                    <button onclick="resetBarData(2)">Zerar</button>
+                </div>
+            </div>
+            
+            <!-- Exercício 3 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">3</span>Animais de Estimação</h4>
+                <p>Quantos animais de estimação de cada tipo a turma tem?</p>
+                <div class="exercise-graph" id="bar-exercise-3"></div>
+                <div class="interactive-controls">
+                    <button onclick="addBarData(3, 'cachorros')">+ Cachorro</button>
+                    <button onclick="addBarData(3, 'gatos')">+ Gato</button>
+                    <button onclick="addBarData(3, 'peixes')">+ Peixe</button>
+                    <button onclick="addBarData(3, 'passaros')">+ Pássaro</button>
+                    <button onclick="resetBarData(3)">Zerar</button>
+                </div>
+            </div>
+            
+            <!-- Exercício 4 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">4</span>Livros Lidos</h4>
+                <p>Quantos livros você leu cada mês?</p>
+                <div class="exercise-graph" id="bar-exercise-4"></div>
+                <div class="interactive-controls">
+                    <button onclick="addBarData(4, 'janeiro')">+ Janeiro</button>
+                    <button onclick="addBarData(4, 'fevereiro')">+ Fevereiro</button>
+                    <button onclick="addBarData(4, 'março')">+ Março</button>
+                    <button onclick="resetBarData(4)">Zerar</button>
+                </div>
+            </div>
+            
+            <!-- Exercício 5 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">5</span>Esportes Favoritos</h4>
+                <p>Quantas pessoas gostam de cada esporte?</p>
+                <div class="exercise-graph" id="bar-exercise-5"></div>
+                <div class="interactive-controls">
+                    <button onclick="addBarData(5, 'futebol')">+ Futebol</button>
+                    <button onclick="addBarData(5, 'natação')">+ Natação</button>
+                    <button onclick="addBarData(5, 'basquete')">+ Basquete</button>
+                    <button onclick="addBarData(5, 'ciclismo')">+ Ciclismo</button>
+                    <button onclick="resetBarData(5)">Zerar</button>
+                </div>
+            </div>
+            
+            <!-- Exercício 6 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">6</span>Temperatura Diária</h4>
+                <p>Registre a temperatura de cada dia:</p>
+                <div class="exercise-graph" id="bar-exercise-6"></div>
+                <div class="interactive-controls">
+                    <button onclick="addBarData(6, 'segunda')">Segunda: +1°</button>
+                    <button onclick="addBarData(6, 'terça')">Terça: +1°</button>
+                    <button onclick="addBarData(6, 'quarta')">Quarta: +1°</button>
+                    <button onclick="resetBarData(6)">Zerar</button>
+                </div>
+            </div>
+            
+            <!-- Exercício 7 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">7</span>Horas de Estudo</h4>
+                <p>Quantas horas você estudou cada dia?</p>
+                <div class="exercise-graph" id="bar-exercise-7"></div>
+                <div class="interactive-controls">
+                    <button onclick="addBarData(7, 'segunda')">+ Segunda</button>
+                    <button onclick="addBarData(7, 'terça')">+ Terça</button>
+                    <button onclick="addBarData(7, 'quarta')">+ Quarta</button>
+                    <button onclick="addBarData(7, 'quinta')">+ Quinta</button>
+                    <button onclick="addBarData(7, 'sexta')">+ Sexta</button>
+                    <button onclick="resetBarData(7)">Zerar</button>
+                </div>
+            </div>
+            
+            <!-- Exercício 8 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">8</span>Comidas Favoritas</h4>
+                <p>Quantas votos cada comida recebeu?</p>
+                <div class="exercise-graph" id="bar-exercise-8"></div>
+                <div class="interactive-controls">
+                    <button onclick="addBarData(8, 'pizza')">+ Pizza</button>
+                    <button onclick="addBarData(8, 'hamburguer')">+ Hambúrguer</button>
+                    <button onclick="addBarData(8, 'sorvete')">+ Sorvete</button>
+                    <button onclick="addBarData(8, 'salada')">+ Salada</button>
+                    <button onclick="resetBarData(8)">Zerar</button>
+                </div>
+            </div>
+            
+            <!-- Exercício 9 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">9</span>Transporte para Escola</h4>
+                <p>Como os alunos chegam à escola?</p>
+                <div class="exercise-graph" id="bar-exercise-9"></div>
+                <div class="interactive-controls">
+                    <button onclick="addBarData(9, 'carro')">+ Carro</button>
+                    <button onclick="addBarData(9, 'onibus')">+ Ônibus</button>
+                    <button onclick="addBarData(9, 'bicicleta')">+ Bicicleta</button>
+                    <button onclick="addBarData(9, 'caminhando')">+ Caminhando</button>
+                    <button onclick="resetBarData(9)">Zerar</button>
+                </div>
+            </div>
+            
+            <!-- Exercício 10 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">10</span>Cor Favorita</h4>
+                <p>Qual é a cor favorita da turma?</p>
+                <div class="exercise-graph" id="bar-exercise-10"></div>
+                <div class="interactive-controls">
+                    <select id="color-select">
+                        <option value="vermelho">Vermelho</option>
+                        <option value="azul">Azul</option>
+                        <option value="verde">Verde</option>
+                        <option value="amarelo">Amarelo</option>
+                    </select>
+                    <button onclick="voteColor()">Votar</button>
+                    <button onclick="resetBarData(10)">Zerar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="grafico-pizza">
+        <h2>Gráfico de Pizza</h2>
+        
+        <div class="graph-section">
+            <div class="graph-container">
+                <div class="graph-title">Como as Crianças Usam o Tempo</div>
+                <div class="pie-chart"></div>
+                <div class="pie-legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #4a90e2;"></div>
+                        <span>Estudando (40%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #63b3ed;"></div>
+                        <span>Brincando (25%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #ff6b6b;"></div>
+                        <span>Assistindo TV (15%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #51cf66;"></div>
+                        <span>Dormindo (20%)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="graph-explanation">
+                <h3>Partes do Gráfico de Pizza</h3>
+                
+                <p><span class="part-indicator" style="background-color: #4a90e2;"></span> <strong>Círculo (Pizza):</strong> Representa o total (100%). Todo o gráfico forma um círculo completo.</p>
+                
+                <p><span class="part-indicator" style="background-color: #4a90e2;"></span> <strong>Fatias:</strong> Cada pedaço da pizza representa uma parte do total. Quanto maior a fatia, maior a porcentagem que representa.</p>
+                
+                <p><span class="part-indicator" style="background-color: #4a90e2;"></span> <strong>Porcentagens:</strong> Mostram exatamente quanto cada fatia representa do total. Todas as fatias somam 100%.</p>
+                
+                <p><span class="part-indicator" style="background-color: #4a90e2;"></span> <strong>Legenda:</strong> Explica o que cada cor representa no gráfico.</p>
+                
+                <p><span class="part-indicator" style="background-color: #4a90e2;"></span> <strong>Cores Diferentes:</strong> Cada fatia tem uma cor diferente para facilitar a identificação.</p>
+                
+                <h3>O que este gráfico nos mostra?</h3>
+                <p>Podemos ver como as crianças dividem seu tempo:</p>
+                <ul>
+                    <li><span class="highlight">Estudando</span> é a atividade que ocupa mais tempo (40%)</li>
+                    <li><span class="highlight">Brincando</span> ocupa 25% do tempo</li>
+                    <li><span class="highlight">Dormindo</span> ocupa 20% do tempo</li>
+                    <li><span class="highlight">Assistindo TV</span> ocupa 15% do tempo</li>
+                </ul>
+                
+                <p>O gráfico de pizza é ideal para mostrar <span class="highlight">como um todo é dividido em partes</span>.</p>
+            </div>
+        </div>
+        
+        <h3>10 Exercícios de Gráfico de Pizza</h3>
+        <div class="exercises-container">
+            <!-- Exercício 1 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">1</span>Meu Tempo Diário</h4>
+                <p>Como você divide seu tempo durante o dia?</p>
+                <div class="pie-chart" id="pie-exercise-1"></div>
+                <div class="pie-legend" id="pie-legend-1"></div>
+                <div class="interactive-controls">
+                    <button onclick="addPieData(1, 'estudo')">+ Estudo</button>
+                    <button onclick="addPieData(1, 'brincar')">+ Brincar</button>
+                    <button onclick="addPieData(1, 'tv')">+ TV</button>
+                    <button onclick="addPieData(1, 'dormir')">+ Dormir</button>
+                    <button onclick="resetPieData(1)">Zerar</button>
+                </div>
+            </div>
+            
+            <!-- Exercício 2 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">2</span>Frutas Preferidas</h4>
+                <p>Quais são as frutas preferidas da turma?</p>
+                <div class="pie-chart" id="pie-exercise-2"></div>
+                <div class="pie-legend" id="pie-legend-2"></div>
+                <div class="interactive-controls">
+                    <button onclick="addPieData(2, 'maçã')">+ Maçã</button>
+                    <button onclick="addPieData(2, 'banana')">+ Banana</button>
+                    <button onclick="addPieData(2, 'laranja')">+ Laranja</button>
+                    <button onclick="addPieData(2, 'uva')">+ Uva</button>
+                    <button onclick="resetPieData(2)">Zerar</button>
+                </div>
+            </div>
+            
+            <!-- Exercício 3 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">3</span>Animais na Fazenda</h4>
+                <p>Quantos animais de cada tipo temos na fazenda?</p>
+                <div class="pie-chart" id="pie-exercise-3"></div>
+                <div class="pie-legend" id="pie-legend-3"></div>
+                <div class="interactive-controls">
+                    <button onclick="addPieData(3, 'vacas')">+ Vaca</button>
+                    <button onclick="addPieData(3, 'galinhas')">+ Galinha</button>
+                    <button onclick="addPieData(3, 'porcos')">+ Porco</button>
+                    <button onclick="addPieData(3, 'ovelhas')">+ Ovelha</button>
+                    <button onclick="resetPieData(3)">Zerar</button>
+                </div>
+            </div>
+            
+            <!-- Exercício 4 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">4</span>Matérias Favoritas</h4>
+                <p>Quais são as matérias preferidas da turma?</p>
+                <div class="pie-chart" id="pie-exercise-4"></div>
+                <div class="pie-legend" id="pie-legend-4"></div>
+                <div class="interactive-controls">
+                    <button onclick="addPieData(4, 'matemática')">+ Matemática</button>
+                    <button onclick="addPieData(4, 'português')">+ Português</button>
+                    <button onclick="addPieData(4, 'ciências')">+ Ciências</button>
+                    <button onclick="addPieData(4, 'história')">+ História</button>
+                    <button onclick="resetPieData(4)">Zerar</button>
+                </div>
+            </div>
+            
+            <!-- Exercício 5 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">5</span>Tipos de Clima</h4>
+                <p>Como foi o clima esta semana?</p>
+                <div class="pie-chart" id="pie-exercise-5"></div>
+                <div class="pie-legend" id="pie-legend-5"></div>
+                <div class="interactive-controls">
+                    <button onclick="addPieData(5, 'ensolarado')">+ Ensolarado</button>
+                    <button onclick="addPieData(5, 'nublado')">+ Nublado</button>
+                    <button onclick="addPieData(5, 'chuvoso')">+ Chuvoso</button>
+                    <button onclick="resetPieData(5)">Zerar</button>
+                </div>
+            </div>
+            
+            <!-- Exercício 6 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">6</span>Meus Brinquedos</h4>
+                <p>Como seus brinquedos estão divididos por tipo?</p>
+                <div class="pie-chart" id="pie-exercise-6"></div>
+                <div class="pie-legend" id="pie-legend-6"></div>
+                <div class="interactive-controls">
+                    <button onclick="addPieData(6, 'carrinhos')">+ Carrinho</button>
+                    <button onclick="addPieData(6, 'bonecas')">+ Boneca</button>
+                    <button onclick="addPieData(6, 'blocos')">+ Blocos</button>
+                    <button onclick="addPieData(6, 'jogos')">+ Jogos</button>
+                    <button onclick="resetPieData(6)">Zerar</button>
+                </div>
+            </div>
+            
+            <!-- Exercício 7 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">7</span>Transporte Utilizado</h4>
+                <p>Como as pessoas vão para o trabalho?</p>
+                <div class="pie-chart" id="pie-exercise-7"></div>
+                <div class="pie-legend" id="pie-legend-7"></div>
+                <div class="interactive-controls">
+                    <button onclick="addPieData(7, 'carro')">+ Carro</button>
+                    <button onclick="addPieData(7, 'ônibus')">+ Ônibus</button>
+                    <button onclick="addPieData(7, 'bicicleta')">+ Bicicleta</button>
+                    <button onclick="addPieData(7, 'caminhando')">+ Caminhando</button>
+                    <button onclick="resetPieData(7)">Zerar</button>
+                </div>
+            </div>
+            
+            <!-- Exercício 8 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">8</span>Comidas no Prato</h4>
+                <p>Como sua refeição está dividida?</p>
+                <div class="pie-chart" id="pie-exercise-8"></div>
+                <div class="pie-legend" id="pie-legend-8"></div>
+                <div class="interactive-controls">
+                    <button onclick="addPieData(8, 'proteína')">+ Proteína</button>
+                    <button onclick="addPieData(8, 'carboidrato')">+ Carboidrato</button>
+                    <button onclick="addPieData(8, 'legumes')">+ Legumes</button>
+                    <button onclick="addPieData(8, 'salada')">+ Salada</button>
+                    <button onclick="resetPieData(8)">Zerar</button>
+                </div>
+            </div>
+            
+            <!-- Exercício 9 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">9</span>Atividades de Fim de Semana</h4>
+                <p>Como você passa seu fim de semana?</p>
+                <div class="pie-chart" id="pie-exercise-9"></div>
+                <div class="pie-legend" id="pie-legend-9"></div>
+                <div class="interactive-controls">
+                    <button onclick="addPieData(9, 'estudar')">+ Estudar</button>
+                    <button onclick="addPieData(9, 'brincar')">+ Brincar</button>
+                    <button onclick="addPieData(9, 'descansar')">+ Descansar</button>
+                    <button onclick="addPieData(9, 'passear')">+ Passear</button>
+                    <button onclick="resetPieData(9)">Zerar</button>
+                </div>
+            </div>
+            
+            <!-- Exercício 10 -->
+            <div class="exercise">
+                <h4><span class="exercise-counter">10</span>Cores Favoritas</h4>
+                <p>Quais são as cores favoritas da turma?</p>
+                <div class="pie-chart" id="pie-exercise-10"></div>
+                <div class="pie-legend" id="pie-legend-10"></div>
+                <div class="interactive-controls">
+                    <select id="pie-color-select">
+                        <option value="vermelho">Vermelho</option>
+                        <option value="azul">Azul</option>
+                        <option value="verde">Verde</option>
+                        <option value="amarelo">Amarelo</option>
+                        <option value="roxo">Roxo</option>
+                    </select>
+                    <button onclick="votePieColor()">Votar</button>
+                    <button onclick="resetPieData(10)">Zerar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="comparacao">
+        <h2>Comparando Gráficos de Barras e Pizza</h2>
+        
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Característica</th>
+                    <th>Gráfico de Barras</th>
+                    <th>Gráfico de Pizza</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Melhor para</td>
+                    <td>Comparar valores entre categorias</td>
+                    <td>Mostrar partes de um todo</td>
+                </tr>
+                <tr>
+                    <td>Forma</td>
+                    <td>Retangular com barras</td>
+                    <td>Circular com fatias</td>
+                </tr>
+                <tr>
+                    <td>Como ler</td>
+                    <td>Comparando alturas das barras</td>
+                    <td>Comparando tamanhos das fatias</td>
+                </tr>
+                <tr>
+                    <td>Valores</td>
+                    <td>Números absolutos</td>
+                    <td>Porcentagens (partes de 100%)</td>
+                </tr>
+                <tr>
+                    <td>Número de categorias</td>
+                    <td>Funciona bem com muitas categorias</td>
+                    <td>Melhor com poucas categorias (até 6)</td>
+                </tr>
+                <tr>
+                    <td>Exemplo de uso</td>
+                    <td>Comparar vendas de diferentes produtos</td>
+                    <td>Mostrar como seu tempo é dividido</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3>Quando usar cada um?</h3>
+        <p><strong>Use gráfico de barras quando:</strong> Quiser comparar valores entre diferentes categorias ou ver qual categoria tem o maior/menor valor.</p>
+        <p><strong>Use gráfico de pizza quando:</strong> Quiser mostrar como um todo é dividido em partes ou qual a proporção de cada parte em relação ao total.</p>
+    </section>
+    
+    <footer>
+        <p>Esta página foi criada para ajudar no entendimento de gráficos de barras e pizza de forma visual e interativa.</p>
+        <p>Lembre-se: a prática leva à perfeição! Use os exercícios para criar seus próprios gráficos.</p>
+    </footer>
+
+    <script>
+        // Dados para os exercícios de barras
+        const barExercises = {
+            1: { data: { carros: 0, bonecas: 0, blocos: 0 }, labels: ['Carros', 'Bonecas', 'Blocos'], colors: ['#4a90e2', '#63b3ed', '#4299e1'] },
+            2: { data: { maçãs: 0, bananas: 0, laranjas: 0 }, labels: ['Maçãs', 'Bananas', 'Laranjas'], colors: ['#ff6b6b', '#ffd93d', '#ffa94d'] },
+            3: { data: { cachorros: 0, gatos: 0, peixes: 0, passaros: 0 }, labels: ['Cachorros', 'Gatos', 'Peixes', 'Pássaros'], colors: ['#4a90e2', '#63b3ed', '#4299e1', '#3182ce'] },
+            4: { data: { janeiro: 0, fevereiro: 0, março: 0 }, labels: ['Janeiro', 'Fevereiro', 'Março'], colors: ['#4a90e2', '#63b3ed', '#4299e1'] },
+            5: { data: { futebol: 0, natação: 0, basquete: 0, ciclismo: 0 }, labels: ['Futebol', 'Natação', 'Basquete', 'Ciclismo'], colors: ['#4a90e2', '#63b3ed', '#4299e1', '#3182ce'] },
+            6: { data: { segunda: 0, terça: 0, quarta: 0 }, labels: ['Segunda', 'Terça', 'Quarta'], colors: ['#4a90e2', '#63b3ed', '#4299e1'] },
+            7: { data: { segunda: 0, terça: 0, quarta: 0, quinta: 0, sexta: 0 }, labels: ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta'], colors: ['#4a90e2', '#63b3ed', '#4299e1', '#3182ce', '#2b6cb0'] },
+            8: { data: { pizza: 0, hamburguer: 0, sorvete: 0, salada: 0 }, labels: ['Pizza', 'Hambúrguer', 'Sorvete', 'Salada'], colors: ['#4a90e2', '#63b3ed', '#4299e1', '#3182ce'] },
+            9: { data: { carro: 0, onibus: 0, bicicleta: 0, caminhando: 0 }, labels: ['Carro', 'Ônibus', 'Bicicleta', 'Caminhando'], colors: ['#4a90e2', '#63b3ed', '#4299e1', '#3182ce'] },
+            10: { data: { vermelho: 0, azul: 0, verde: 0, amarelo: 0 }, labels: ['Vermelho', 'Azul', 'Verde', 'Amarelo'], colors: ['#ff6b6b', '#4a90e2', '#51cf66', '#ffd43b'] }
+        };
+        
+        // Dados para os exercícios de pizza
+        const pieExercises = {
+            1: { data: { estudo: 0, brincar: 0, tv: 0, dormir: 0 }, labels: ['Estudo', 'Brincar', 'TV', 'Dormir'], colors: ['#4a90e2', '#63b3ed', '#ff6b6b', '#51cf66'] },
+            2: { data: { maçã: 0, banana: 0, laranja: 0, uva: 0 }, labels: ['Maçã', 'Banana', 'Laranja', 'Uva'], colors: ['#ff6b6b', '#ffd93d', '#ffa94d', '#a763ff'] },
+            3: { data: { vacas: 0, galinhas: 0, porcos: 0, ovelhas: 0 }, labels: ['Vacas', 'Galinhas', 'Porcos', 'Ovelhas'], colors: ['#4a90e2', '#63b3ed', '#ff6b6b', '#51cf66'] },
+            4: { data: { matemática: 0, português: 0, ciências: 0, história: 0 }, labels: ['Matemática', 'Português', 'Ciências', 'História'], colors: ['#4a90e2', '#63b3ed', '#ff6b6b', '#51cf66'] },
+            5: { data: { ensolarado: 0, nublado: 0, chuvoso: 0 }, labels: ['Ensolarado', 'Nublado', 'Chuvoso'], colors: ['#ffd93d', '#a0aec0', '#4a90e2'] },
+            6: { data: { carrinhos: 0, bonecas: 0, blocos: 0, jogos: 0 }, labels: ['Carrinhos', 'Bonecas', 'Blocos', 'Jogos'], colors: ['#4a90e2', '#63b3ed', '#4299e1', '#3182ce'] },
+            7: { data: { carro: 0, ônibus: 0, bicicleta: 0, caminhando: 0 }, labels: ['Carro', 'Ônibus', 'Bicicleta', 'Caminhando'], colors: ['#4a90e2', '#63b3ed', '#4299e1', '#3182ce'] },
+            8: { data: { proteína: 0, carboidrato: 0, legumes: 0, salada: 0 }, labels: ['Proteína', 'Carboidrato', 'Legumes', 'Salada'], colors: ['#4a90e2', '#63b3ed', '#4299e1', '#3182ce'] },
+            9: { data: { estudar: 0, brincar: 0, descansar: 0, passear: 0 }, labels: ['Estudar', 'Brincar', 'Descansar', 'Passear'], colors: ['#4a90e2', '#63b3ed', '#4299e1', '#3182ce'] },
+            10: { data: { vermelho: 0, azul: 0, verde: 0, amarelo: 0, roxo: 0 }, labels: ['Vermelho', 'Azul', 'Verde', 'Amarelo', 'Roxo'], colors: ['#ff6b6b', '#4a90e2', '#51cf66', '#ffd43b', '#a763ff'] }
+        };
+        
+        // Inicializar gráficos quando a página carregar
+        window.onload = function() {
+            // Inicializar gráficos de barras
+            for (let i = 1; i <= 10; i++) {
+                updateBarGraph(i);
+            }
+            
+            // Inicializar gráficos de pizza
+            for (let i = 1; i <= 10; i++) {
+                updatePieChart(i);
+            }
+        };
+        
+        // Funções para gráficos de barras
+        function addBarData(exerciseNum, category) {
+            barExercises[exerciseNum].data[category]++;
+            updateBarGraph(exerciseNum);
+        }
+        
+        function resetBarData(exerciseNum) {
+            const categories = Object.keys(barExercises[exerciseNum].data);
+            categories.forEach(category => {
+                barExercises[exerciseNum].data[category] = 0;
+            });
+            updateBarGraph(exerciseNum);
+        }
+        
+        function voteColor() {
+            const selectedColor = document.getElementById('color-select').value;
+            barExercises[10].data[selectedColor]++;
+            updateBarGraph(10);
+        }
+        
+        function updateBarGraph(exerciseNum) {
+            const container = document.getElementById(`bar-exercise-${exerciseNum}`);
+            const exercise = barExercises[exerciseNum];
+            
+            // Limpar gráfico
+            container.innerHTML = '';
+            
+            // Adicionar eixos
+            const yAxisLabel = document.createElement('div');
+            yAxisLabel.className = 'axis-label y-axis-label';
+            yAxisLabel.textContent = 'Quantidade';
+            container.appendChild(yAxisLabel);
+            
+            const xAxisLabel = document.createElement('div');
+            xAxisLabel.className = 'axis-label x-axis-label';
+            xAxisLabel.textContent = 'Categorias';
+            container.appendChild(xAxisLabel);
+            
+            // Adicionar escala do eixo Y
+            const values = Object.values(exercise.data);
+            const maxValue = Math.max(...values, 5);
+            
+            for (let i = 0; i <= maxValue; i++) {
+                const scale = document.createElement('div');
+                scale.className = 'y-scale';
+                scale.textContent = i;
+                scale.style.top = `${170 - (i * 170 / maxValue)}px`;
+                container.appendChild(scale);
+            }
+            
+            // Adicionar barras
+            const categories = Object.keys(exercise.data);
+            const barWidth = 40;
+            const spacing = 20;
+            const totalWidth = categories.length * (barWidth + spacing) - spacing;
+            const startX = (350 - totalWidth) / 2;
+            
+            categories.forEach((category, index) => {
+                const value = exercise.data[category];
+                const barHeight = (value / maxValue) * 170;
+                const xPos = startX + index * (barWidth + spacing);
+                
+                const bar = document.createElement('div');
+                bar.className = 'bar';
+                bar.style.left = `${xPos}px`;
+                bar.style.width = `${barWidth}px`;
+                bar.style.height = `${barHeight}px`;
+                bar.style.backgroundColor = exercise.colors[index];
+                
+                const valueLabel = document.createElement('div');
+                valueLabel.className = 'bar-value';
+                valueLabel.textContent = value;
+                valueLabel.style.left = `${xPos}px`;
+                valueLabel.style.width = `${barWidth}px`;
+                
+                const barLabel = document.createElement('div');
+                barLabel.className = 'bar-label';
+                barLabel.textContent = exercise.labels[index];
+                barLabel.style.left = `${xPos}px`;
+                barLabel.style.width = `${barWidth}px`;
+                
+                container.appendChild(bar);
+                container.appendChild(valueLabel);
+                container.appendChild(barLabel);
+            });
+        }
+        
+        // Funções para gráficos de pizza
+        function addPieData(exerciseNum, category) {
+            pieExercises[exerciseNum].data[category]++;
+            updatePieChart(exerciseNum);
+        }
+        
+        function resetPieData(exerciseNum) {
+            const categories = Object.keys(pieExercises[exerciseNum].data);
+            categories.forEach(category => {
+                pieExercises[exerciseNum].data[category] = 0;
+            });
+            updatePieChart(exerciseNum);
+        }
+        
+        function votePieColor() {
+            const selectedColor = document.getElementById('pie-color-select').value;
+            pieExercises[10].data[selectedColor]++;
+            updatePieChart(10);
+        }
+        
+        function updatePieChart(exerciseNum) {
+            const container = document.getElementById(`pie-exercise-${exerciseNum}`);
+            const legend = document.getElementById(`pie-legend-${exerciseNum}`);
+            const exercise = pieExercises[exerciseNum];
+            
+            // Calcular totais e porcentagens
+            const total = Object.values(exercise.data).reduce((sum, value) => sum + value, 0);
+            const percentages = {};
+            
+            if (total > 0) {
+                Object.keys(exercise.data).forEach(category => {
+                    percentages[category] = Math.round((exercise.data[category] / total) * 100);
+                });
+            }
+            
+            // Atualizar gráfico de pizza
+            if (total > 0) {
+                let gradientString = '';
+                let currentPercent = 0;
+                
+                Object.keys(exercise.data).forEach((category, index) => {
+                    if (exercise.data[category] > 0) {
+                        const percent = percentages[category];
+                        gradientString += `${exercise.colors[index]} ${currentPercent}% ${currentPercent + percent}%, `;
+                        currentPercent += percent;
+                    }
+                });
+                
+                // Remover a vírgula extra no final
+                gradientString = gradientString.slice(0, -2);
+                
+                container.style.background = `conic-gradient(${gradientString})`;
+            } else {
+                container.style.background = '#f0f0f0';
+            }
+            
+            // Atualizar legenda
+            legend.innerHTML = '';
+            
+            Object.keys(exercise.data).forEach((category, index) => {
+                if (exercise.data[category] > 0) {
+                    const legendItem = document.createElement('div');
+                    legendItem.className = 'legend-item';
+                    
+                    const colorBox = document.createElement('div');
+                    colorBox.className = 'legend-color';
+                    colorBox.style.backgroundColor = exercise.colors[index];
+                    
+                    const label = document.createElement('span');
+                    label.textContent = `${exercise.labels[index]} (${percentages[category]}%)`;
+                    
+                    legendItem.appendChild(colorBox);
+                    legendItem.appendChild(label);
+                    legend.appendChild(legendItem);
+                }
+            });
+            
+            // Se não há dados, mostrar mensagem
+            if (total === 0) {
+                const noDataMsg = document.createElement('div');
+                noDataMsg.textContent = 'Adicione dados para ver o gráfico';
+                noDataMsg.style.textAlign = 'center';
+                noDataMsg.style.color = '#666';
+                legend.appendChild(noDataMsg);
+            }
+        }
+    </script>
+</body>
+</html>
